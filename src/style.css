@@ -663,6 +663,348 @@ h2 {
   color: var(--danger);
 }
 
+.hidden {
+  display: none !important;
+}
+
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  width: 100%;
+}
+
+body.mode-rive {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(247, 255, 240, 0.32), transparent 34%),
+    radial-gradient(circle at 82% 16%, rgba(99, 186, 169, 0.28), transparent 40%),
+    linear-gradient(175deg, #0f2d2c 0%, #16514d 44%, #1f756f 100%);
+}
+
+body.mode-rive #app {
+  width: 100%;
+  margin: 0;
+  min-height: 100svh;
+}
+
+.rive-balance-app {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  color: #f4fff9;
+  font-family: 'Avenir Next', 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+.rive-balance-stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 48% 22%, rgba(230, 255, 248, 0.18), transparent 42%),
+    linear-gradient(170deg, rgba(6, 52, 47, 0.88), rgba(4, 34, 31, 0.92));
+}
+
+.rive-stage-shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.36), transparent 28%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.34), transparent 22%);
+  z-index: 1;
+}
+
+#riveCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rive-top-hud {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 10px 6px;
+}
+
+.rive-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rive-back {
+  width: auto;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #f4fff9;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.rive-stats {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rive-stat {
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(7px);
+  display: grid;
+  gap: 1px;
+  padding: 7px 8px;
+}
+
+.rive-stat span {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.84;
+}
+
+.rive-stat strong {
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+}
+
+.rive-balance-timer {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.rive-balance-timer .timer-fill {
+  background: linear-gradient(90deg, #9affbd, #5df2d2);
+}
+
+.rive-center-line {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 18%;
+  bottom: 24%;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(226, 255, 247, 0), rgba(226, 255, 247, 0.58), rgba(226, 255, 247, 0));
+  opacity: 0.75;
+}
+
+.rive-balance-stage {
+  --tilt-deg: 0deg;
+  --tilt-shift: 0px;
+}
+
+.rive-balance-stage #riveCanvas {
+  transform-origin: center 74%;
+  transform: translateX(var(--tilt-shift)) rotate(var(--tilt-deg)) scale(1);
+  transition: transform 90ms linear, filter 120ms linear;
+}
+
+.rive-balance-stage.emotion-calm #riveCanvas {
+  filter: saturate(1) brightness(1);
+}
+
+.rive-balance-stage.emotion-focused #riveCanvas {
+  filter: saturate(1.06) brightness(1.02);
+}
+
+.rive-balance-stage.emotion-panic #riveCanvas {
+  filter: saturate(1.14) brightness(1.05);
+  animation: stage-shake 0.16s linear infinite;
+}
+
+.rive-balance-stage.emotion-falling #riveCanvas {
+  filter: saturate(0.92) brightness(0.94);
+  animation: stage-fall 0.2s linear infinite;
+}
+
+.rive-balance-stage.emotion-happy #riveCanvas {
+  filter: saturate(1.16) brightness(1.07);
+  animation: stage-celebrate 0.36s ease-in-out infinite;
+}
+
+.rive-status-wrap {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  right: 12px;
+  bottom: 20px;
+  display: grid;
+  justify-items: center;
+}
+
+.rive-status {
+  margin: 0;
+  max-width: 560px;
+  text-align: center;
+  font-size: 0.91rem;
+  font-weight: 700;
+  color: rgba(241, 255, 249, 0.96);
+  background: rgba(0, 0, 0, 0.24);
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.rive-start-overlay {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+
+.rive-start-card {
+  width: min(520px, 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(241, 255, 249, 0.22);
+  background:
+    linear-gradient(160deg, rgba(18, 98, 92, 0.95), rgba(10, 64, 61, 0.95)),
+    radial-gradient(circle at 22% 10%, rgba(173, 255, 212, 0.24), transparent 40%);
+  padding: 18px 14px;
+  text-align: center;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.36);
+}
+
+.rive-start-card h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 6vw, 2.15rem);
+}
+
+.rive-start-card p {
+  margin: 0;
+  color: rgba(232, 255, 247, 0.88);
+}
+
+.rive-start-card .primary-button {
+  width: 100%;
+  max-width: 280px;
+  justify-self: center;
+  margin-top: 6px;
+}
+
+.rive-controls-bar {
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:
+    linear-gradient(180deg, rgba(4, 34, 31, 0.04), rgba(4, 34, 31, 0.92) 22%),
+    linear-gradient(90deg, rgba(16, 86, 73, 0.95), rgba(9, 66, 58, 0.95));
+  border-top: 1px solid rgba(204, 248, 229, 0.24);
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.34);
+}
+
+.rive-arrow-btn {
+  appearance: none;
+  border: 1px solid rgba(240, 255, 247, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 30% 16%, rgba(255, 255, 255, 0.22), transparent 35%),
+    linear-gradient(160deg, rgba(91, 212, 180, 0.32), rgba(40, 138, 123, 0.46));
+  color: #f6fffb;
+  font-size: 2.15rem;
+  font-weight: 900;
+  min-height: 76px;
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 80ms ease, filter 120ms ease, box-shadow 120ms ease;
+}
+
+.rive-arrow-btn span {
+  display: inline-block;
+  transform: translateY(-1px);
+}
+
+.rive-arrow-btn.pressed,
+.rive-arrow-btn:active {
+  transform: translateY(2px) scale(0.98);
+  filter: brightness(1.07);
+  box-shadow:
+    0 7px 14px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.rive-arrow-btn:disabled {
+  opacity: 0.42;
+}
+
+.status-success {
+  color: #b9ffd3;
+  font-weight: 800;
+}
+
+.status-warning {
+  color: #ffe59a;
+  font-weight: 800;
+}
+
+.status-error {
+  color: #ffc0bc;
+  font-weight: 800;
+}
+
+@keyframes stage-shake {
+  0% {
+    transform: translateX(calc(var(--tilt-shift) - 3px)) rotate(calc(var(--tilt-deg) - 1.6deg)) scale(1.004);
+  }
+
+  50% {
+    transform: translateX(calc(var(--tilt-shift) + 3px)) rotate(calc(var(--tilt-deg) + 1.6deg)) scale(1.004);
+  }
+
+  100% {
+    transform: translateX(calc(var(--tilt-shift) - 3px)) rotate(calc(var(--tilt-deg) - 1.6deg)) scale(1.004);
+  }
+}
+
+@keyframes stage-fall {
+  0% {
+    transform: translateX(calc(var(--tilt-shift) - 5px)) rotate(calc(var(--tilt-deg) - 3deg)) scale(1.008);
+  }
+
+  50% {
+    transform: translateX(calc(var(--tilt-shift) + 5px)) rotate(calc(var(--tilt-deg) + 3deg)) scale(1.008);
+  }
+
+  100% {
+    transform: translateX(calc(var(--tilt-shift) - 5px)) rotate(calc(var(--tilt-deg) - 3deg)) scale(1.008);
+  }
+}
+
+@keyframes stage-celebrate {
+  0%,
+  100% {
+    transform: translateX(var(--tilt-shift)) rotate(calc(var(--tilt-deg) - 1.2deg)) scale(1.012);
+  }
+
+  50% {
+    transform: translateX(var(--tilt-shift)) rotate(calc(var(--tilt-deg) + 1.2deg)) scale(1.019);
+  }
+}
+
 @media (min-width: 740px) {
   body {
     padding-top: 20px;
@@ -683,5 +1025,11 @@ h2 {
   .rules-header {
     grid-template-columns: 1fr auto;
     align-items: center;
+  }
+
+  body.mode-rive #app {
+    width: min(430px, 100%);
+    margin: 0 auto;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
   }
 }
