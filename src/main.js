@@ -1,5 +1,4 @@
 import './style.css';
-import { RiveAsparagusDemo } from './rive/RiveAsparagusDemo.js';
 
 const MOVE_ORDER = Object.freeze(['WATERMELON', 'SCISSORS', 'LEAF', 'SPOON', 'FORK']);
 
@@ -880,7 +879,6 @@ class DuelApp {
           Почати битву
         </button>
         <button class="secondary-button" data-action="open-rules">Як працюють елементи</button>
-        <a class="secondary-button link-button" href="?mode=rive">Rive demo: Asparagus game</a>
 
         ${this.renderProfilePanel()}
 
@@ -1125,13 +1123,4 @@ if (!root) {
   throw new Error('Root element #app not found');
 }
 
-const params = new URLSearchParams(window.location.search);
-const mode = params.get('mode');
-
-if (mode === 'rive') {
-  document.body.classList.add('mode-rive');
-  new RiveAsparagusDemo(root);
-} else {
-  document.body.classList.remove('mode-rive');
-  new DuelApp(root);
-}
+new DuelApp(root);
