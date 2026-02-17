@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wind Game Analytics</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --line: #d7dfeb;
+        --ink: #1f2d3d;
+        --muted: #5b6e85;
+        --accent: #0a7f67;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      input,
+      button,
+      select {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 14px;
+      }
+      button {
+        cursor: pointer;
+      }
+      .primary {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border-top: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        font-size: 13px;
+        padding: 8px 6px;
+      }
+      th {
+        font-size: 12px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .payload {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin: 0;
+      }
+      @media (max-width: 720px) {
+        body {
+          padding: 12px;
+        }
+        .hide-mobile {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <h1>Аналітика подій</h1>
+        <p class="muted">Тут видно серверні події матчу, профілю та клієнтські кліки кнопок.</p>
+        <div class="toolbar">
+          <label>
+            Ліміт:
+            <input id="limit" type="number" min="1" max="50000" value="500" />
+          </label>
+          <label>
+            Джерело:
+            <select id="source">
+              <option value="">всі</option>
+              <option value="server">server</option>
+              <option value="client">client</option>
+            </select>
+          </label>
+          <button id="refresh" class="primary">Оновити</button>
+          <button id="auto">Автооновлення: ON</button>
+          <a id="csvLink" href="/api/analytics/events.csv?limit=500">Скачати CSV</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="muted" id="summary">Завантаження...</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Час</th>
+              <th>Тип</th>
+              <th>Джерело</th>
+              <th>Хто</th>
+              <th class="hide-mobile">Матч</th>
+              <th class="hide-mobile">Раунд</th>
+              <th>Payload</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      const rowsNode = document.getElementById('rows');
+      const summaryNode = document.getElementById('summary');
+      const limitNode = document.getElementById('limit');
+      const sourceNode = document.getElementById('source');
+      const csvLinkNode = document.getElementById('csvLink');
+      const refreshNode = document.getElementById('refresh');
+      const autoNode = document.getElementById('auto');
+      let timer = null;
+
+      function td(text, className = '') {
+        const node = document.createElement('td');
+        node.textContent = text == null ? '' : String(text);
+        if (className) {
+          node.className = className;
+        }
+        return node;
+      }
+
+      function payloadCell(payload) {
+        const tdNode = document.createElement('td');
+        const pre = document.createElement('pre');
+        pre.className = 'payload';
+        pre.textContent = JSON.stringify(payload || {}, null, 2);
+        tdNode.appendChild(pre);
+        return tdNode;
+      }
+
+      function buildQuery() {
+        const params = new URLSearchParams();
+        const limit = Number(limitNode.value || 500);
+        params.set('limit', String(Math.max(1, Math.min(limit, 50000))));
+        if (sourceNode.value) {
+          params.set('source', sourceNode.value);
+        }
+        return params.toString();
+      }
+
+      async function loadEvents() {
+        const query = buildQuery();
+        csvLinkNode.href = `/api/analytics/events.csv?${query}`;
+
+        const response = await fetch(`/api/analytics/events?${query}`);
+        const payload = await response.json();
+        const events = payload.events || [];
+
+        rowsNode.innerHTML = '';
+        for (const event of events) {
+          const tr = document.createElement('tr');
+          tr.appendChild(td(event.at));
+          tr.appendChild(td(event.eventType));
+          tr.appendChild(td(event.source));
+          tr.appendChild(td(event.actorUserId || '-'));
+          tr.appendChild(td(event.matchId || '-', 'hide-mobile'));
+          tr.appendChild(td(event.roundIndex == null ? '-' : event.roundIndex, 'hide-mobile'));
+          tr.appendChild(payloadCell(event.payload));
+          rowsNode.appendChild(tr);
+        }
+
+        summaryNode.textContent = `Подій: ${events.length}. Останнє оновлення: ${new Date().toLocaleTimeString('uk-UA')}`;
+      }
+
+      function startAutoRefresh() {
+        stopAutoRefresh();
+        timer = setInterval(loadEvents, 4000);
+        autoNode.textContent = 'Автооновлення: ON';
+      }
+
+      function stopAutoRefresh() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        autoNode.textContent = 'Автооновлення: OFF';
+      }
+
+      refreshNode.addEventListener('click', () => {
+        loadEvents().catch((error) => {
+          summaryNode.textContent = `Помилка: ${error.message}`;
+        });
+      });
+
+      autoNode.addEventListener('click', () => {
+        if (timer) {
+          stopAutoRefresh();
+        } else {
+          startAutoRefresh();
+          loadEvents().catch((error) => {
+            summaryNode.textContent = `Помилка: ${error.message}`;
+          });
+        }
+      });
+
+      limitNode.addEventListener('change', () => {
+        loadEvents().catch((error) => {
+          summaryNode.textContent = `Помилка: ${error.message}`;
+        });
+      });
+
+      sourceNode.addEventListener('change', () => {
+        loadEvents().catch((error) => {
+          summaryNode.textContent = `Помилка: ${error.message}`;
+        });
+      });
+
+      startAutoRefresh();
+      loadEvents().catch((error) => {
+        summaryNode.textContent = `Помилка: ${error.message}`;
+      });
+    </script>
+  </body>
+</html>

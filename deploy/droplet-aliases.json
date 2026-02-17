@@ -1,0 +1,17 @@
+{
+  "aliases": {
+    "Кавун": {
+      "host": "138.68.81.94",
+      "user": "root",
+      "remoteDir": "/var/www/wind-game",
+      "appPort": 8787,
+      "domain": "138-68-81-94.local-ip.sh",
+      "url": "http://138.68.81.94",
+      "httpsUrl": "https://138-68-81-94.local-ip.sh",
+      "certificateIssuer": "Let's Encrypt",
+      "certificateNotAfter": "2026-05-17T08:19:50Z",
+      "lastDeployedAt": "2026-02-16T15:36:35Z",
+      "note": "Password intentionally not stored; pass PASSWORD env var when deploying"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "displayNameMinLength": 2,
+  "displayNameMaxLength": 20,
+  "displayNameChangeCooldownHours": 24,
+  "fallbackPrefix": "Гравець",
+  "fallbackDigits": 4,
+  "displayNameBannedWords": [
+    "fuck",
+    "shit",
+    "сука",
+    "хуй",
+    "бля",
+    "пизд"
+  ]
+}

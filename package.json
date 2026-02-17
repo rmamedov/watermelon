@@ -1,0 +1,16 @@
+{
+  "name": "breath-wind-game",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "server": "node backend/server.js",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

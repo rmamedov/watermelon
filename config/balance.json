@@ -1,0 +1,7 @@
+{
+  "currencyType": "OTHERWORLD_COIN",
+  "winReward": 30,
+  "lossReward": 10,
+  "streakBadgeThresholds": [3, 5, 10],
+  "streakBadgePrefix": "streak"
+}

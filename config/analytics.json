@@ -1,0 +1,5 @@
+{
+  "maxStoredEvents": 50000,
+  "defaultLimit": 500,
+  "maxExportRows": 50000
+}

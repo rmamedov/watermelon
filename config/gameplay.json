@@ -1,0 +1,11 @@
+{
+  "winsToVictory": 3,
+  "roundDeadlineSeconds": 5,
+  "revealDurationSeconds": 2,
+  "matchmakingTimeoutSeconds": 6,
+  "tickIntervalMs": 100,
+  "reconnectTtlSeconds": 20,
+  "maxConsecutiveDrawHint": 3,
+  "botHistoryWindow": 5,
+  "botCounterProbability": 0.7
+}

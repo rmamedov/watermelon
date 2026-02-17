@@ -1,0 +1,5 @@
+{
+  "defaultMetric": "daily_wins",
+  "defaultPeriod": "daily",
+  "maxEntries": 20
+}
